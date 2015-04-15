@@ -38,6 +38,10 @@
 ### Multi-Class Modifications
 
 #### [Boolean Typecasting](Boolean-Typecasting)
+  - [`String#to_bool`](Boolean-Typecasting#stringto_bool)
+  - [`Fixnum#to_bool`](Boolean-Typecasting#fixnumto_bool)
+  - [`NilClass#to_bool`](Boolean-Typecasting#nilclassto_bool)
+  - [`TrueClass#to_bool` and `FalseClass#to_bool`](Boolean-Typecasting#trueclassto_bool-and-falseclassto_bool)
+  - [Typecasting *from* `Boolean` and `Nil`](Boolean-Typecasting#typecasting-from-boolean-and-nil)
 
 #### [Fiscal Logic](Fiscal-Logic)
-
