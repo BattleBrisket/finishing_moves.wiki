@@ -1,6 +1,7 @@
 # Extensions to Numerical classes
 
 ### `Integer#length`
+###### Alias: `digits`
 
 Ruby doesn't provide a native way to see how many digits are in an integer, but that's exactly what we worry about anytime database `INT` lengths collide with Ruby `Fixnum` or `Bignum` values.
 
@@ -24,7 +25,7 @@ Ruby doesn't provide a native way to see how many digits are in an integer, but 
 # => 23
 ```
 
-Attempting to use this method on anything other than `Fixnum` and `Bignum` will raise an `ArgumentError`.
+Attempting to use this method on anything other than `Integer` and its children (`Fixnum` and `Bignum` by default) will raise an `ArgumentError`.
 
 ```ruby
 12356469.987.class.name
@@ -38,15 +39,14 @@ Attempting to use this method on anything other than `Fixnum` and `Bignum` will 
 # => ArgumentError: Cannot get length: "1.2654377184388666e+21" is not an integer
 ```
 
-##### Alias
-
-`length` is aliased to `digits` for alternative clarity.
-
 ### `Numeric#subtract_percent`
+###### Alias: `percentage_off`
 
 A common need in almost any ecommerce situation, this method returns the remainder after subtracting a given percent of the original value.
 
 Works with all classes that inherit from `Numeric`, including `Fixnum`, `Bignum`, `Float` and `BigDecimal`.
+
+All return values are of `Float` type.
 
 ```ruby
 # What's 10% off of 50?
@@ -56,10 +56,33 @@ Works with all classes that inherit from `Numeric`, including `Fixnum`, `Bignum`
 1.0.subtract_percent(10)
 # => 0.9
 
+42.subtract_percent(42)
+# => 24.36
+
 12654377184.123123.subtract_percent(10)
 # => 11388939465.710812
 ```
 
-##### Alias
+### `Numeric#add_percent`
+###### Alias: `markup_by_percent`
 
-`subtract_percent` is aliased to `percentage_off` for alternative clarity.
+Complement to `Numeric#subtract_percent`, this method calculates the given percentage for a number, adds it to the original number, and returns the sum. Helpful for determining cost markups in commercial settings.
+
+Works with all classes that inherit from `Numeric`, including `Fixnum`, `Bignum`, `Float` and `BigDecimal`.
+
+All return values are of `Float` type.
+
+```ruby
+# We need to mark up our widgets by 25% to cover costs
+50.add_percent(25)
+# => 62.5
+
+1.0.add_percent(10)
+# => 11.0
+
+42.add_percent(42)
+# => 59.64
+
+12654377184.123123.add_percent(10)
+# => 13919814902.535435
+```

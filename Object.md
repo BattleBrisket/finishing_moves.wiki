@@ -1,6 +1,7 @@
-### Extensions to `Object`
+# Extensions to `Object`
 
-#### `Object#same_as`
+### `Object#same_as`
+###### Alias: `same_as?`
 
 Comparison operator that normalizes both sides into strings, then runs them over `==`.
 
@@ -56,12 +57,7 @@ user.same_as 'FACELESS_ONE'
 # => false
 ```
 
-##### Alias
-
-`same_as` is aliased to `same_as?` for alternative clarity.
-
-
-#### `Object#not_nil?`
+### `Object#not_nil?`
 
 Because that dangling `!` on the front of a call to `nil?` is just oh so not-ruby-chic.
 
@@ -74,7 +70,7 @@ nil.not_nil?
 
 Pass me one of those PBR's.
 
-#### `Object#is_an?`
+### `Object#is_an?`
 
 Alias for the [`is_a?` method](http://ruby-doc.org/core-2.2.0/Object.html#method-i-is_a-3F), for even more Ruby chic!
 

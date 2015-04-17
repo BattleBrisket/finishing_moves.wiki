@@ -1,7 +1,8 @@
 # Extensions to `Kernel`
 
-#### `Kernel#nil_chain`
+### `Kernel#nil_chain`
 ###### `nil_chain(ret_val = nil, &block)`
+###### Alias: `method_chain`
 
 Arguably the sharpest knife in the block, `#nil_chain` allows you to write elaborate method chains without fear of tripping over `NoMethodError` and `NameError` exceptions when something in the chain throws out a nil value.
 
@@ -177,10 +178,6 @@ var = nil_chain(Geomancer.reset_ley_lines) { summon_fel_beast[:step_3].scry }
 # => value of summon_fel_beast[:step_3].scry if it's set, or
 #    Geomancer.reset_ley_lines if it's not
 ```
-
-##### Alias
-
-`nil_chain` is aliased to `method_chain` for alternative clarity.
 
 #### `Kernel#bool_chain`
 

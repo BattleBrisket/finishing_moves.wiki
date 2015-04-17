@@ -4,6 +4,7 @@ Ruby's [`to_h` method](http://ruby-doc.org/core-2.2.0/Array.html#method-i-to_h) 
 
 #### `Array#to_hash_values`
 ###### `to_hash_values(starting_key = 0, &block)`
+###### Alias: `to_hash_as_values`
 
 Convert an array of things into a hash with the array elements stored as values. By default the hash will be numerically indexed starting from zero.
 
@@ -56,12 +57,10 @@ sages_hash = sages.to_hash_values(elements.first_key) do |key|
 end
 # => {:light=>"Rauru", :forest=>"Saria", :fire=>"Darunia", :water=>"Princess Ruto", :shadow=>"Impa", :spirit=>"Nabooru", :time=>"Zelda"}
 ```
-##### Alias
-
-`to_hash_values` is aliased to `to_hash` for brevity, and `to_hash_as_values` for alternative clarity.
 
 #### `Array#to_indexed_hash`
 ###### `to_indexed_hash(starting_key = 0)`
+###### Alias: `to_hash_as_keys`
 
 Same logic as `to_hash_values`, but assumes an integer key, increments by 1, and skips the block syntax. It will raise an `ArgumentError` if the key is not of type `Integer` (floating point keys must use `to_hash_values` syntax).
 
@@ -88,7 +87,3 @@ sages_hash = sages.to_hash_keys
 Note that the default `starting_value` is a numerical zero rather than `nil` deliberately. Ruby reports an undefined key as `nil`, so a non-nil value ensures each hash pair is fully "existent" in Ruby terms.
 
 The block syntax allows for complex definitions of the value. This logic works precisely the same as `to_hash_values`, so see above for details.
-
-##### Alias
-
-`to_hash_keys` is aliased to `to_hash_as_keys` for alternative clarity.
