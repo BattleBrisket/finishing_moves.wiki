@@ -1,6 +1,6 @@
 # Extensions to `Enumerable`
 
-#### `Enumerable#key_map`
+### `Enumerable#key_map`
 ###### `key_map(key)`
 
 [Standard `Enumerable#map`](http://ruby-doc.org/core-2.2.0/Enumerable.html#method-i-map) has a great shortcut when you want to create an `Array` by calling a method on each element in the collection. For example:
@@ -55,7 +55,7 @@ Enter `Enumerable#key_map`:
     my_pokedex.key_map(:name)
     # => ["Bulbasaur", "Charmander", "Squirtle"]
 
-#### `Enumerable#key_map_reduce`
+### `Enumerable#key_map_reduce`
 ###### `key_map_reduce(key, arg = :+, &block)`
 
 Building off of `Enumerable#key_map`, finishing_moves provides a convenience method when you need to perform a one-step map/reduce operation on a collection.

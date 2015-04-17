@@ -16,6 +16,7 @@
 
 #### [Numeric](Numeric)
   - [`Integer#length`](Numeric#integerlength)
+  - [`Numeric#add_percent`](Numeric#numericadd_percent)
   - [`Numeric#subtract_percent`](Numeric#numericsubtract_percent)
 
 #### [Kernel](Kernel)

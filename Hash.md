@@ -1,6 +1,6 @@
 # Extensions to `Hash`
 
-#### `Hash#delete!`
+### `Hash#delete!`
 
 The normal [`Hash#delete`](http://www.ruby-doc.org/core-2.1.5/Hash.html#method-i-delete) method returns the value that's been removed from the hash, but it can be equally useful if we return the newly modified hash instead.
 
@@ -25,7 +25,7 @@ power_rangers.delete! :radiant_orchid
 #    It probably would've triggered if I included Kimberly
 ```
 
-#### `Hash#delete_each`
+### `Hash#delete_each`
 
 Deletes all records in a hash matching the keys passed in as an array. Returns a hash of deleted entries. Silently ignores any keys which are not found.
 
@@ -48,7 +48,7 @@ mega_man_bosses
 # => { :wood_man => 4 }
 ```
 
-#### `Hash#delete_each!`
+### `Hash#delete_each!`
 
 Same logic as `delete_each`, but return the modified hash, and discard the deleted values.
 

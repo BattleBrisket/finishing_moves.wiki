@@ -1,12 +1,12 @@
 # Boolean Typecasting
 
-### Typecasting *to* `Boolean`
+## Typecasting *to* `Boolean`
 
 Boolean values are frequently represented as strings and integers in databases and file storage. So we always thought it was a little odd that Ruby lacked a boolean typecasting method, given the proliferation of `to_*` methods for `String`, `Symbol`, `Integer`, `Float`, `Hash`, etc.
 
 So we made some for `String`, `Integer`, and `Nil`.
 
-#### `String#to_bool`
+### `String#to_bool`
 
 Strings get analyzed and return `true` or `false` for a small set of potential values.
 
@@ -48,7 +48,7 @@ A string with anything other than these matching values will throw an error.
 end
 ```
 
-#### `Fixnum#to_bool`
+### `Fixnum#to_bool`
 
 A zero is false, a one is true. That's it. Everything else throws `ArgumentError`.
 
@@ -69,7 +69,7 @@ A zero is false, a one is true. That's it. Everything else throws `ArgumentError
 # => ArgumentError: invalid value for Boolean: "8675309"
 ```
 
-#### `NilClass#to_bool`
+### `NilClass#to_bool`
 
 A nil value typecasted to a boolean is false.
 
@@ -84,7 +84,7 @@ nil.to_bool == false
 # => true
 ```
 
-#### `TrueClass#to_bool` and `FalseClass#to_bool`
+### `TrueClass#to_bool` and `FalseClass#to_bool`
 
 In case your code calls `to_bool` on a variable of indeterminate type, they return what you expect.
 
@@ -96,7 +96,7 @@ false.to_bool
 # => false
 ```
 
-### Typecasting *from* `Boolean` and `Nil`
+## Typecasting *from* `Boolean` and `Nil`
 
 Complementing the methods to typecast boolean values coming out of data storage, we have methods to convert booleans and `nil` into integer and symbol representations.
 

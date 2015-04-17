@@ -1,6 +1,6 @@
 # Extensions to `String`
 
-#### `String#dedupe`
+### `String#dedupe`
 ###### `dedupe(str)`
 
 Find multiple concurrent occurrences of a character and reduce them to a single occurrence.
@@ -34,7 +34,7 @@ You can dedupe multiple characters by passing them all together within a single 
 
 `dedupe!` will perform the modifications in place, rather than returning a copy.
 
-#### `String#keyify`
+### `String#keyify`
 
 Sometimes we find ourselves in need of a codified version of a string value. For example, user-generated values that must be compared for basic sameness, or creating database keys based on user-driven data entry. We use `keyify` in these situations to normalize the string down into a handy code for these comparison and data storage purposes.
 
@@ -128,7 +128,7 @@ The `keyify!` version performs the same actions, but will raise an `ArgumentErro
 # => ArgumentError: "12345678" cannot be keyified, no valid characters
 ```
 
-#### `String#match?`
+### `String#match?`
 
 Ruby's [`match` method](http://ruby-doc.org/core-2.2.0/String.html#method-i-match) is often used in boolean operations to determine the presence or absence of a given pattern within a string. That's why we found it odd that Ruby doesn't include a shortcut method to return a boolean result.
 
@@ -154,7 +154,7 @@ Ruby's [`match` method](http://ruby-doc.org/core-2.2.0/String.html#method-i-matc
 # => false
 ```
 
-#### `String#nl2br`
+### `String#nl2br`
 
 Converts newlines in a string into break tags. Will recognize Unix line feed (`\n`), standalone carriage returns (`\r`), and Windows formats (both `\r\n` and the improperly formatted `\n\r`).
 
@@ -186,7 +186,7 @@ A Unix newline is appended immediately following each break tag replacement.
 # => "<br />\n<br />\n"
 ```
 
-#### `String#remove_whitespace`
+### `String#remove_whitespace`
 
 Removes all the whitespace from a string. No muss, no fuss.
 
@@ -216,7 +216,7 @@ Be careful, as `remove_whitespace` won't consolidate spaces before performing a 
 # => '1+2+3+4+5'
 ```
 
-#### `String#strip_all`
+### `String#strip_all`
 
 Ruby's [`strip` method](http://ruby-doc.org/core-2.2.0/String.html#method-i-strip) removes leading and trailing whitespace, but there's no method to strip other characters like dashes, underscores, or numbers. `strip_all` allows you to perform these kinds of cleanups without having to write any regular expressions.
 

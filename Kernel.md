@@ -179,7 +179,7 @@ var = nil_chain(Geomancer.reset_ley_lines) { summon_fel_beast[:step_3].scry }
 #    Geomancer.reset_ley_lines if it's not
 ```
 
-#### `Kernel#bool_chain`
+### `Kernel#bool_chain`
 
 This is the same logic under the hood as `nil_chain`, however we forcibly return a boolean `false` instead of `nil` if the chain breaks.
 
@@ -190,7 +190,7 @@ bool_chain{ a.b.c.hello }
 # => false
 ```
 
-#### `Kernel#class_exists?`
+### `Kernel#class_exists?`
 
 Sure, Ruby has the `defined?` method, but the output is less than helpful when you're doing conditional flows.
 
@@ -230,7 +230,7 @@ class_exists? :DefinitelyFakeClass
 # => false (at least it better be; if you *actually* use this name, I will find you...)
 ```
 
-#### `Kernel#cascade`
+### `Kernel#cascade`
 
 This method is designed to facilitate a set of **consecutive, mutating actions** which may be interrupted at multiple arbitrary points. In pseudo-code, the logic we're trying to write looks like this:
 

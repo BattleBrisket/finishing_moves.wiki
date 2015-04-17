@@ -2,7 +2,7 @@
 
 Ruby's [`to_h` method](http://ruby-doc.org/core-2.2.0/Array.html#method-i-to_h) converts an array to a hash by interpreting the array as an array of `[key, value]` pairs. But what if you have a one-dimensional array of things that you want to push into a hash, and the values (or keys) are yet to be determined? Finishing Moves provides a more flexible implementation.
 
-#### `Array#to_hash_values`
+### `Array#to_hash_values`
 ###### `to_hash_values(starting_key = 0, &block)`
 ###### Alias: `to_hash_as_values`
 
@@ -58,7 +58,7 @@ end
 # => {:light=>"Rauru", :forest=>"Saria", :fire=>"Darunia", :water=>"Princess Ruto", :shadow=>"Impa", :spirit=>"Nabooru", :time=>"Zelda"}
 ```
 
-#### `Array#to_indexed_hash`
+### `Array#to_indexed_hash`
 ###### `to_indexed_hash(starting_key = 0)`
 ###### Alias: `to_hash_as_keys`
 
@@ -72,7 +72,7 @@ sages.to_indexed_hash("e")
 # => ArgumentError: "e" is not an integer
 ```
 
-#### `Array#to_hash_keys`
+### `Array#to_hash_keys`
 ###### `to_hash_keys(starting_value = 0, &block)`
 
 Convert an array of things into a hash, with the array values becoming keys. `starting_value` will be set as the value for each pair in the new array.
