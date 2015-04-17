@@ -28,8 +28,11 @@ end
   false_string.upcase.to_bool
   # => false
 end
+```
 
-# empty strings and strings with only spaces evaluate to false
+Empty strings and strings with only spaces evaluate to false
+
+```ruby
 ["", " ", "  ", "                "].each do |empty_string|
   empty_string.to_bool
   # => false
