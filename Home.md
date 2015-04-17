@@ -14,8 +14,9 @@
   - [`Hash#delete_each`](Hash#hashdelete_each)
   - [`Hash#delete_each!`](Hash#hashdelete_each-1)
 
-#### [Integer](Integer)
-  - [`Integer#length`](Integer#integerlength)
+#### [Numeric](Numeric)
+  - [`Integer#length`](Numeric#integerlength)
+  - [`Numeric#subtract_percent`](Numeric#numericsubtract_percent)
 
 #### [Kernel](Kernel)
   - [`Kernel#nil_chain`](Kernel#kernelnil_chain)
