@@ -275,14 +275,14 @@ Returns an array of `Time`/`Date`/`DateTime` objects representing the first day 
 
 ```ruby
 jan01 = Time.new(2015, 1)
-jan01.quarter_starting_dates each { |time_obj| puts time_obj.strftime('%F') }
+jan01.quarter_starting_dates.each { |time_obj| puts time_obj.strftime('%F') }
 # => '2015-01-01'
 # => '2015-04-01'
 # => '2015-07-01'
 # => '2015-10-01'
 
 jan01.fiscal_start = 2
-jan01.quarter_starting_dates each { |time_obj| puts time_obj.strftime('%F') }
+jan01.quarter_starting_dates.each { |time_obj| puts time_obj.strftime('%F') }
 # => '2014-02-01'
 # => '2014-05-01'
 # => '2014-08-01'
@@ -295,14 +295,14 @@ Returns an array of `Time`/`Date`/`DateTime` objects representing the last day o
 
 ```ruby
 jan01 = Time.new(2015, 1)
-jan01.quarter_ending_dates each { |time_obj| puts time_obj.strftime('%F') }
+jan01.quarter_ending_dates.each { |time_obj| puts time_obj.strftime('%F') }
 # => '2015-03-31'
 # => '2015-06-30'
 # => '2015-09-30'
 # => '2015-12-31'
 
 jan01.fiscal_start = 2
-jan01.quarter_ending_dates each { |time_obj| puts time_obj.strftime('%F') }
+jan01.quarter_ending_dates.each { |time_obj| puts time_obj.strftime('%F') }
 # => '2014-04-30'
 # => '2014-07-31'
 # => '2014-10-31'
