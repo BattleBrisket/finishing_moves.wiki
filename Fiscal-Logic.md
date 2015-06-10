@@ -1,18 +1,15 @@
-# Fiscal Logic
-
 Projects with a financial or business bent often have to deal with awareness of a fiscal year, which typically doesn't line up with a normal calendar year. These methods add the necessary awareness to your date and time objects, covering start and end dates for fiscal years and quarterly breakdowns.
 
-**Note:** The methods outlined here are available to `Date`, `Time`, and `DateTime` objects. Examples below use `Time` on a fictitious `objekt`, but the others classes work just fine.
+**Note:** Examples below use `Time` on a fictitious `objekt`, but all methods outlined here are available to `Date` and `DateTime` objects as well.
 
 ### `Time#fiscal_start=`
 ###### `objekt.fiscal_start = 8`
 
-Sets the **month** in which the fiscal calendar will start on the given `objekt`, represented as an `Integer`. The exact date is always set to the first of the month, and is immutable. Set to January (`fiscal_start = 1`) by default on new objects.
+Sets the **month** in which the fiscal calendar will start on the given `objekt`, represented as an `Integer`. The exact date is always set to the first of the month, and is immutable. Set to January by default on new objects (`fiscal_start = 1`).
 
 Calling `objekt.fiscal_start`  without an assignment will return the currently set value.
 
 ```ruby
-# Fiscal year set to January 1 on all these objects
 foo = Time.new(2014, 1)
 foo.fiscal_start
 # => 1
@@ -33,7 +30,7 @@ baz.fiscal_start
 ### `Time#fiscal_quarter`
 ###### `objekt.fiscal_quarter`
 
-Returns an integer representing the current quarter (i.e. the one in which the given object exists).
+Returns an integer representing the current quarter, based upon the date value of `objekt`.
 
 ```ruby
 jan01 = Time.new(2015, 1)
@@ -52,7 +49,7 @@ jan01.fiscal_quarter
 ### `Time#all_quarter_months`
 ###### `objekt.all_quarter_months`
 
-Returns an array of arrays, the first level representing the quarters in order, followed by the actual months within that quarter (represented as `Integer`s).
+Returns an array of arrays, the first level representing the quarters in order, followed by an array of integers representing the months within that quarter.
 
 ```ruby
 jan01 = Time.new(2015, 1)
@@ -71,7 +68,7 @@ jan01.all_quarter_months
 ### `Time#fiscal_quarter_months`
 ###### `objekt.fiscal_quarter_months`
 
-Returns an array of integers, representing the months of the current quarter (i.e. the one in which the given object exists).
+Returns an array of integers, representing the months of the current quarter, based upon the date value of `objekt`.
 
 ```ruby
 jan01 = Time.new(2015, 1)
@@ -95,7 +92,7 @@ jan01.fiscal_quarter_months
 ### `Time#first_month_of_quarter'
 ###### `objekt.first_month_of_quarter'
 
-Returns an integer representing the first month of the current quarter (i.e. the one in which the given object exists).
+Returns an integer representing the first month of the current quarter, based upon the date value of `objekt`.
 
 ```ruby
 jan01 = Time.new(2015, 1)
