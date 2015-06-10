@@ -89,8 +89,8 @@ jan01.fiscal_quarter_months
 # => [12,1,2]
 ```
 
-### `Time#first_month_of_quarter'
-###### `objekt.first_month_of_quarter'
+### `Time#first_month_of_quarter`
+###### `objekt.first_month_of_quarter`
 
 Returns an integer representing the first month of the current quarter, based upon the date value of `objekt`.
 
@@ -113,8 +113,8 @@ jan01.first_month_of_quarter
 # => 12
 ```
 
-### `Time#first_quarter'
-###### `objekt.first_quarter'
+### `Time#first_quarter`
+###### `objekt.first_quarter`
 
 Returns an array of integers, representing the months of the first quarter. Also aliased to `q1`.
 
@@ -126,8 +126,8 @@ jan01.q1
 # => [1,2,3]
 ```
 
-### `Time#second_quarter'
-###### `objekt.second_quarter'
+### `Time#second_quarter`
+###### `objekt.second_quarter`
 
 Returns an array of integers, representing the months of the second quarter. Also aliased to `q2`.
 
@@ -139,8 +139,8 @@ jan01.q2
 # => [4,5,6]
 ```
 
-### `Time#third_quarter'
-###### `objekt.third_quarter'
+### `Time#third_quarter`
+###### `objekt.third_quarter`
 
 Returns an array of integers, representing the months of the third quarter. Also aliased to `q3`.
 
@@ -152,8 +152,8 @@ jan01.q2
 # => [7,8,9]
 ```
 
-### `Time#fourth_quarter'
-###### `objekt.fourth_quarter'
+### `Time#fourth_quarter`
+###### `objekt.fourth_quarter`
 
 Returns an array of integers, representing the months of the fourth quarter. Also aliased to `q4`.
 
@@ -165,8 +165,8 @@ jan01.q2
 # => [10,11,12]
 ```
 
-### `Time#beginning_of_fiscal_year'
-###### `objekt.beginning_of_fiscal_year'
+### `Time#beginning_of_fiscal_year`
+###### `objekt.beginning_of_fiscal_year`
 
 Returns a new `Time` object representing the starting date of the fiscal year, based upon the date value of `objekt`.
 
@@ -200,36 +200,36 @@ DateTime.new.beginning_of_fiscal_year.class
 
 ---
 
-### `Time#beginning_of_fiscal_quarter'
-###### `objekt.beginning_of_fiscal_quarter'
+### `Time#beginning_of_fiscal_quarter`
+###### `objekt.beginning_of_fiscal_quarter`
 
 ```ruby
 jan01 = Time.new(2015, 1)
 ```
 
-### `Time#end_of_fiscal_year'
-###### `objekt.end_of_fiscal_year'
+### `Time#end_of_fiscal_year`
+###### `objekt.end_of_fiscal_year`
 
 ```ruby
 jan01 = Time.new(2015, 1)
 ```
 
-### `Time#end_of_fiscal_quarter'
-###### `objekt.end_of_fiscal_quarter'
+### `Time#end_of_fiscal_quarter`
+###### `objekt.end_of_fiscal_quarter`
 
 ```ruby
 jan01 = Time.new(2015, 1)
 ```
 
-### `Time#quarter_starting_dates'
-###### `objekt.quarter_starting_dates'
+### `Time#quarter_starting_dates`
+###### `objekt.quarter_starting_dates`
 
 ```ruby
 jan01 = Time.new(2015, 1)
 ```
 
-### `Time#quarter_ending_dates'
-###### `objekt.quarter_ending_dates'
+### `Time#quarter_ending_dates`
+###### `objekt.quarter_ending_dates`
 
 ```ruby
 jan01 = Time.new(2015, 1)
