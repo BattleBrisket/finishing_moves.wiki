@@ -32,7 +32,6 @@ baz.fiscal_start
 ```
 
 ### `Time#fiscal_quarter`
-###### `objekt.fiscal_quarter`
 
 Returns an integer representing the current quarter.
 
@@ -51,7 +50,6 @@ jan01.fiscal_quarter
 ```
 
 ### `Time#all_quarter_months`
-###### `objekt.all_quarter_months`
 
 Returns an array of arrays, the first level representing the quarters in order, followed by an array of integers representing the months within that quarter.
 
@@ -70,7 +68,6 @@ jan01.all_quarter_months
 ```
 
 ### `Time#fiscal_quarter_months`
-###### `objekt.fiscal_quarter_months`
 
 Returns an array of integers, representing the months of the current quarter.
 
@@ -94,7 +91,6 @@ jan01.fiscal_quarter_months
 ```
 
 ### `Time#first_month_of_quarter`
-###### `objekt.first_month_of_quarter`
 
 Returns an integer representing the first month of the current quarter.
 
@@ -118,7 +114,6 @@ jan01.first_month_of_quarter
 ```
 
 ### `Time#first_quarter`
-###### `objekt.first_quarter`
 
 Returns an array of integers, representing the months of the first quarter. Aliased to `q1`.
 
@@ -131,7 +126,6 @@ jan01.q1
 ```
 
 ### `Time#second_quarter`
-###### `objekt.second_quarter`
 
 Returns an array of integers, representing the months of the second quarter. Aliased to `q2`.
 
@@ -144,7 +138,6 @@ jan01.q2
 ```
 
 ### `Time#third_quarter`
-###### `objekt.third_quarter`
 
 Returns an array of integers, representing the months of the third quarter. Aliased to `q3`.
 
@@ -157,7 +150,6 @@ jan01.q2
 ```
 
 ### `Time#fourth_quarter`
-###### `objekt.fourth_quarter`
 
 Returns an array of integers, representing the months of the fourth quarter. Aliased to `q4`.
 
@@ -170,7 +162,6 @@ jan01.q2
 ```
 
 ### `Time#beginning_of_fiscal_year`
-###### `objekt.beginning_of_fiscal_year`
 
 Returns a new `Time`/`Date`/`DateTime` object representing the starting date of the fiscal year.
 
@@ -201,7 +192,6 @@ DateTime.new.beginning_of_fiscal_year.class
 ```
 
 ### `Time#beginning_of_fiscal_quarter`
-###### `objekt.beginning_of_fiscal_quarter`
 
 Returns a new `Time`/`Date`/`DateTime` object representing the starting date of the current fiscal quarter.
 
@@ -228,7 +218,6 @@ jan01.beginning_of_fiscal_quarter.strftime('%F')
 ```
 
 ### `Time#end_of_fiscal_year`
-###### `objekt.end_of_fiscal_year`
 
 Returns a new `Time`/`Date`/`DateTime` object representing the last day of the current fiscal year.
 
@@ -255,7 +244,6 @@ jan01.end_of_fiscal_quarter.strftime('%F')
 ```
 
 ### `Time#end_of_fiscal_quarter`
-###### `objekt.end_of_fiscal_quarter`
 
 Returns a new `Time`/`Date`/`DateTime` object representing the last day of the current fiscal quarter.
 
@@ -282,7 +270,6 @@ jan01.end_of_fiscal_quarter.strftime('%F')
 ```
 
 ### `Time#quarter_starting_dates`
-###### `objekt.quarter_starting_dates`
 
 Returns an array of `Time`/`Date`/`DateTime` objects representing the first day of each quarter for the current fiscal year.
 
@@ -303,7 +290,6 @@ jan01.quarter_starting_dates each { |time_obj| puts time_obj.strftime('%F') }
 ```
 
 ### `Time#quarter_ending_dates`
-###### `objekt.quarter_ending_dates`
 
 Returns an array of `Time`/`Date`/`DateTime` objects representing the last day of each quarter for the current fiscal year.
 
