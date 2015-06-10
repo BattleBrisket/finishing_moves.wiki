@@ -39,7 +39,7 @@
 
 ### Multi-Class Modifications
 
-#### [Fiscal Logic](Fiscal-Logic)
+#### [Fiscal Calendar Calculations](Fiscal-Calendar-Calculations)
 
 #### [Boolean Typecasting](Boolean-Typecasting)
   - [`String#to_bool`](Boolean-Typecasting#stringto_bool)
