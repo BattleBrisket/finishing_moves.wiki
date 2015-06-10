@@ -128,6 +128,31 @@ The `keyify!` version performs the same actions, but will raise an `ArgumentErro
 # => ArgumentError: "12345678" cannot be keyified, no valid characters
 ```
 
+### `String#slugify`
+
+This behaves exactly like `String#keyify`, except that underscores `_` are replaced with dashes `-` and returned as a `String` instead of a `Symbol`.
+
+```ruby
+'FooBarBaz'.slugify
+# => 'foo-bar-baz'
+
+"Foo-Bar'Baz".slugify
+# => 'foo-bar-baz'
+
+'1234FooBAR'.slugify
+# => 'foo-bar'
+
+# Also Symbols
+:FooBarBaz.slugify
+# => 'foo-bar-baz'
+
+# Also static classes
+Math::DomainError.slugify
+# => 'math-domain-error'
+```
+
+There is also a matching `String#slugify!` bang variant that follows the same rules as its `keyify!` counterpart.
+
 ### `String#match?`
 
 Ruby's [`match` method](http://ruby-doc.org/core-2.2.0/String.html#method-i-match) is often used in boolean operations to determine the presence or absence of a given pattern within a string. That's why we found it odd that Ruby doesn't include a shortcut method to return a boolean result.
