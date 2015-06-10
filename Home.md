@@ -14,15 +14,15 @@
   - [`Hash#delete_each`](Hash#hashdelete_each)
   - [`Hash#delete_each!`](Hash#hashdelete_each-1)
 
-#### [Numeric](Numeric)
-  - [`Integer#length`](Numeric#integerlength)
-  - [`Numeric#add_percent`](Numeric#numericadd_percent)
-  - [`Numeric#subtract_percent`](Numeric#numericsubtract_percent)
-
 #### [Kernel](Kernel)
   - [`Kernel#nil_chain`](Kernel#kernelnil_chain)
   - [`Kernel#cascade`](Kernel#kernelcascade)
   - [`Kernel#class_exists?`](Kernel#kernelclass_exists)
+
+#### [Numeric](Numeric)
+  - [`Integer#length`](Numeric#integerlength)
+  - [`Numeric#add_percent`](Numeric#numericadd_percent)
+  - [`Numeric#subtract_percent`](Numeric#numericsubtract_percent)
 
 #### [Object](Object)
   - [`Object#same_as`](Object#objectsame_as)
@@ -39,6 +39,8 @@
 
 ### Multi-Class Modifications
 
+#### [Fiscal Logic](Fiscal-Logic)
+
 #### [Boolean Typecasting](Boolean-Typecasting)
   - [`String#to_bool`](Boolean-Typecasting#stringto_bool)
   - [`Fixnum#to_bool`](Boolean-Typecasting#fixnumto_bool)
@@ -46,4 +48,3 @@
   - [`TrueClass#to_bool` and `FalseClass#to_bool`](Boolean-Typecasting#trueclassto_bool-and-falseclassto_bool)
   - [Typecasting *from* `Boolean` and `Nil`](Boolean-Typecasting#typecasting-from-boolean-and-nil)
 
-#### [Fiscal Logic](Fiscal-Logic)
