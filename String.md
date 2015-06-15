@@ -130,7 +130,11 @@ The `keyify!` version performs the same actions, but will raise an `ArgumentErro
 
 ### `String#slugify`
 
-This behaves exactly like `String#keyify`, except that underscores `_` are replaced with dashes `-` and returned as a `String` instead of a `Symbol`.
+This behaves exactly like `String#keyify`, with some exceptions:
+
+1. Underscores `_` are replaced with dashes `-`
+2. Leading numbers are permitted (we remove them in `keyify` because symbols can't start with a number)
+3. Values are returned as a `String`, instead of a `Symbol`
 
 ```ruby
 'FooBarBaz'.slugify
@@ -140,13 +144,13 @@ This behaves exactly like `String#keyify`, except that underscores `_` are repla
 # => 'foo-bar-baz'
 
 '1234FooBAR'.slugify
-# => 'foo-bar'
+# => '1234-foo-bar'
 
-# Also Symbols
+# Accepts Symbols
 :FooBarBaz.slugify
 # => 'foo-bar-baz'
 
-# Also static classes
+# Also accepts static classes
 Math::DomainError.slugify
 # => 'math-domain-error'
 ```
