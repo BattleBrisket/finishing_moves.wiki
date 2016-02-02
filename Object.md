@@ -82,3 +82,19 @@ Alias for the [`is_a?` method](http://ruby-doc.org/core-2.2.0/Object.html#method
 ```
 
 Now pass me another PBR and my fedora.
+
+### `Object#is_not_a?`
+
+Inversion of the [`is_a?` method](http://ruby-doc.org/core-2.2.0/Object.html#method-i-is_a-3F).
+
+As compared to `!foo.is_a?(Bar)`, it reads a lot more naturally.
+
+```ruby
+a = Array
+a.is_not_a? Array
+# => false
+a.is_not_a? Hash
+# => true
+```
+
+In keeping with our proper grammar kick, we also provide an alias to `is_not_an?`
