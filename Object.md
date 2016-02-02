@@ -90,11 +90,11 @@ Inversion of the [`is_a?` method](http://ruby-doc.org/core-2.2.0/Object.html#met
 As compared to `!foo.is_a?(Bar)`, it reads a lot more naturally.
 
 ```ruby
-a = Array
+a = [1,2,3]
 a.is_not_a? Array
 # => false
 a.is_not_a? Hash
 # => true
 ```
 
-In keeping with our proper grammar kick, we also provide an alias to `is_not_an?`
+In keeping with our proper grammar kick, an alias `is_not_an?` is provided.
