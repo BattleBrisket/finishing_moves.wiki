@@ -100,6 +100,8 @@ false.to_bool
 
 Complementing the methods to typecast boolean values coming out of data storage, we have methods to convert booleans and `nil` into integer and symbol representations.
 
+**Starting in v0.8,** `NilClass#to_sym` now returns `nil`, rather than a symbol `:nil`
+
 ```ruby
 true.to_i
 # => 1
@@ -112,7 +114,7 @@ false.to_sym
 # => :false
 
 nil.to_i
-# => 0 (following same logic as `NilClass#to_bool`)
+# => 0
 nil.to_sym
-# => :nil
+# => nil
 ```
