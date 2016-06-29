@@ -3,9 +3,9 @@
 ### `Object#same_as`
 ###### Alias: `same_as?`
 
-Comparison operator that normalizes both sides into strings, then runs them over `==`.
+Comparison operator that normalizes both sides into strings, then runs them over `==`. The comparison will work on any class that has a `to_s` method defined on it.
 
-The comparison will work on any class that has a `to_s` method defined on it.
+*Rationale:* We love working with symbols in our code, but symbol values become strings when they hit the database. This meant typecasting wherever new and existing data might collide. No more!
 
 ```ruby
 # All these comparisons will return true
@@ -29,9 +29,7 @@ Normal case-sensitivity rules apply.
 
 Since this method is defined in Object, your own custom classes inherit it automatically, allowing you to compare literally anything at any time, without worrying about typecasting!
 
-**Make sure you define sane output for `to_s`** and you're all set.
-
-We love working with symbols in our code, but symbol values become strings when they hit the database. This meant typecasting wherever new and existing data might collide. No more!
+**Make sure you define sane output for `to_s`** and you're all set!
 
 ```ruby
 class User
@@ -98,3 +96,38 @@ a.is_not_a? Hash
 ```
 
 In keeping with our proper grammar kick, an alias `is_not_an?` is provided.
+
+### `Object#[true?|false?|bool?]?`
+
+Boolean complements to the `nil?` checker. If you expect or are only concerned with a boolean value in a given variable, these will provide straight true/false responses.
+
+Shorthand for longer comparison checks...
+
+```
+# var == true
+var.true?
+
+# var == false
+var.false?
+
+# var == true || var == false
+var.bool?
+```
+
+Anything other than an appropriate `TrueClass` or `FalseClass` value will return `false`
+
+```
+'true'.bool?
+# => false
+
+:true.bool?
+# => false
+
+1.true?
+# => false
+
+0.false?
+# => false
+```
+
+If you wish to represent `true` or `false` values as strings, numbers or symbols, have a look at the [Boolean typecasting methods](Boolean-Typecasting).

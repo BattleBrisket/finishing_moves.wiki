@@ -28,6 +28,7 @@
   - [`Object#same_as`](Object#objectsame_as)
   - [`Object#not_nil?`](Object#objectnot_nil)
   - [`Object#is_an?`](Object#objectis_an)
+  - [`Object#is_not_a?`](Object#objectis_not_a)
 
 #### [String](String)
   - [`String#dedupe`](String#stringdedupe)
@@ -35,6 +36,7 @@
   - [`String#slugify`](String#stringslugify)
   - [`String#match?`](String#stringmatch)
   - [`String#nl2br`](String#stringnl2br)
+  - [`String#numeric?`](String#stringnumeric)
   - [`String#remove_whitespace`](String#stringremove_whitespace)
   - [`String#strip_all`](String#stringstrip_all)
 
