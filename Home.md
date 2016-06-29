@@ -29,6 +29,9 @@
   - [`Object#not_nil?`](Object#objectnot_nil)
   - [`Object#is_an?`](Object#objectis_an)
   - [`Object#is_not_a?`](Object#objectis_not_a)
+  - [`Object#true?`](Object#objecttruefalsebool)
+  - [`Object#false?`](Object#objecttruefalsebool)
+  - [`Object#bool?`](Object#objecttruefalsebool)
 
 #### [String](String)
   - [`String#dedupe`](String#stringdedupe)

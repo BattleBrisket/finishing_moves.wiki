@@ -99,9 +99,9 @@ In keeping with our proper grammar kick, an alias `is_not_an?` is provided.
 
 ### `Object#[true?|false?|bool?]?`
 
-Boolean complements to the `nil?` checker. If you expect or are only concerned with a boolean value in a given variable, these will provide straight true/false responses.
+Boolean complements to the `nil?` checker. If you expect or are only concerned with a boolean value in a given variable, these will provide appropriate `true`/`false` responses.
 
-Shorthand for longer comparison checks...
+Think of them as shorthand for longer comparison checks...
 
 ```
 # var == true
@@ -114,7 +114,7 @@ var.false?
 var.bool?
 ```
 
-Anything other than an appropriate `TrueClass` or `FalseClass` value will return `false`
+Anything other than an appropriate `TrueClass` or `FalseClass` value will return `false`...
 
 ```
 'true'.bool?
