@@ -41,6 +41,7 @@
   - [`String#nl2br`](String#stringnl2br)
   - [`String#numeric?`](String#stringnumeric)
   - [`String#remove_whitespace`](String#stringremove_whitespace)
+  - [`String#replace_whitespace`](String#replace_whitespace)
   - [`String#strip_all`](String#stringstrip_all)
 
 ### Multi-Class Modifications

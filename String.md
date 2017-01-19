@@ -279,21 +279,31 @@ Removes all the whitespace from a string. No muss, no fuss.
 # => '.$^{[("|")*+?'
 ```
 
-You can optionally provide a string that will replace the whitespace, rather than remove it entirely.
+There is a bang variant to perform the removal in place, rather than returning a new object
 
 ```ruby
-'1 2 3 4 5'.remove_whitespace('+')
+str = 'a  b    c d  e'
+str.remove_whitespace!
+str
+# => 'abcde'
+```
+
+### `String#replace_whitespace`
+
+Replace whitespace with the given string.
+
+```ruby
+'1 2 3 4 5'.replace_whitespace('+')
 # => '1+2+3+4+5'
 ```
 
-Be careful, as `remove_whitespace` won't consolidate spaces before performing a replacement! If that's necessary, you should run your string over the [`dedupe`](#stringdedupe) method first.
+There's also a bang variant to replace on the current object.
 
 ```ruby
-'1   2 3 4 5'.remove_whitespace('+')
-# => '1+++2+3+4+5'
-
-'1   2 3 4 5'.dedupe(' ').remove_whitespace('+')
-# => '1+2+3+4+5'
+str = 'a b c d e'
+str.replace_whitespace!('-')
+str
+# => 'a-b-c-d-e'
 ```
 
 ### `String#strip_all`
