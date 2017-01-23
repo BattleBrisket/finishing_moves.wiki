@@ -215,6 +215,53 @@ A Unix newline is appended immediately following each break tag replacement.
 # => "<br />\n<br />\n"
 ```
 
+### `String#newline_to`
+
+Same parsing logic as `nl2br`, but accepts a replacement string as an argument. Defaults to a space (` `).
+
+
+```ruby
+# Handles all the different break styles, just like nl2br
+"Let's play Global Thermonuclear War.\n\rA strange game.\n\nThe only winning move is not to play.\r\nHow about a nice game of chess?\r".newline_to
+# => "Let's play Global Thermonuclear War. A strange game.  The only winning move is not to play. How about a nice game of chess? "
+```
+
+Comes in real handy when a reducing a multiline input to a single line.
+
+```ruby
+# imagine a series of ID's coming from a textarea form input
+"10001\n10002\n10003\n10004\n10005\n10006".newline_to(',')
+# => "10001,10002,10003,10004,10005,10006"
+```
+
+Combine with `strip_all` to clean up leading and trailing characters
+
+```ruby
+"\n\n10001\n10002\n10003\n10004\n10005\n10006\n".newline_to(',').strip_all(',')
+# => "10001,10002,10003,10004,10005,10006"
+```
+
+You can even add in `dedupe` for really messy cleanups!
+
+```ruby
+# note that we have a mix of newlines and commas
+"\n\n10001\n10002\n10003,\n10004\n\n10005,,10006\n".newline_to(',').strip_all(',').dedupe(',')
+# => "10001,10002,10003,10004,10005,10006"
+```
+
+A bang variant will perform replacements on the object, rather than returning a new one.
+
+```ruby
+txt = "Don't
+need
+multiple
+lines"
+
+txt.newline_to!
+txt
+# => "Don't need multiple lines"
+```
+
 ### `String#numeric?`
 ###### `'foo'.numeric?`
 
