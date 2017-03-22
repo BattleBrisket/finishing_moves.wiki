@@ -97,7 +97,7 @@ a.is_not_a? Hash
 
 In keeping with our proper grammar kick, an alias `is_not_an?` is provided.
 
-### `Object#[true?|false?|bool?]?`
+### `Object#[true|false|bool]?`
 
 Boolean complements to the `nil?` checker. If you expect or are only concerned with a boolean value in a given variable, these will provide appropriate `true`/`false` responses.
 
@@ -131,3 +131,29 @@ Anything other than an appropriate `TrueClass` or `FalseClass` value will return
 ```
 
 If you wish to represent `true` or `false` values as strings, numbers or symbols, have a look at the [Boolean typecasting methods](Boolean-Typecasting).
+
+### `Object#true_?`, `Object#false_?`
+
+Same logic as `true?` and `false?` but will raise a `RuntimeError` if the value is anything other than a boolean.
+
+Great when you want to explicitly expect boolean results, and non-booleans indicate a problem with your code.
+
+```
+true.true_?
+# => true
+
+true.false_?
+# => false
+
+false.true_?
+# => false
+
+false.false_?
+# => true
+
+nil.false_?
+# => RuntimeError: value is not a boolean class (NilClass)
+
+'true'.true_?
+# => RuntimeError: value is not a boolean class (String)
+```

@@ -32,6 +32,8 @@
   - [`Object#true?`](Object#objecttruefalsebool)
   - [`Object#false?`](Object#objecttruefalsebool)
   - [`Object#bool?`](Object#objecttruefalsebool)
+  - [`Object#true_?`](Object#objecttrueobjectfalse)
+  - [`Object#false_?`](Object#objecttrueobjectfalse)
 
 #### [String](String)
   - [`String#dedupe`](String#stringdedupe)
@@ -39,6 +41,7 @@
   - [`String#slugify`](String#stringslugify)
   - [`String#match?`](String#stringmatch)
   - [`String#nl2br`](String#stringnl2br)
+  - [`String#newline_to`](String#stringnewline_to)
   - [`String#numeric?`](String#stringnumeric)
   - [`String#remove_whitespace`](String#stringremove_whitespace)
   - [`String#replace_whitespace`](String#replace_whitespace)
