@@ -32,8 +32,8 @@
   - [`Object#true?`](Object#objecttruefalsebool)
   - [`Object#false?`](Object#objecttruefalsebool)
   - [`Object#bool?`](Object#objecttruefalsebool)
-  - [`Object#true_?`](Object#objecttrueobjectfalse)
-  - [`Object#false_?`](Object#objecttrueobjectfalse)
+  - [`Object#true_?`](Object#objecttrue_-objectfalse_)
+  - [`Object#false_?`](Object#objecttrue_-objectfalse_)
 
 #### [String](String)
   - [`String#dedupe`](String#stringdedupe)
