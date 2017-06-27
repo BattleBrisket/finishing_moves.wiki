@@ -49,8 +49,6 @@
 
 ### Multi-Class Modifications
 
-#### [Fiscal Calendar Calculations](Fiscal-Calendar-Calculations)
-
 #### [Boolean Typecasting](Boolean-Typecasting)
   - [`String#to_bool`](Boolean-Typecasting#stringto_bool)
   - [`Fixnum#to_bool`](Boolean-Typecasting#fixnumto_bool)
