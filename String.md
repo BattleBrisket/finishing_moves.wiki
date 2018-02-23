@@ -261,58 +261,6 @@ txt.newline_to!
 txt
 # => "Don't need multiple lines"
 ```
-
-### `String#numeric?`
-###### `'foo'.numeric?`
-
-Simple, efficient way to check if a string is actually a number.
-
-Great when pulling data from files and other sources that default to string values.
-
-```
-"42".numeric?
-#=> true
-
-"-42".numeric?
-#=> true
-
-"1.2".numeric?
-#=> true
-
-"0".numeric?
-#=> true
-
-"1.2e34".numeric?
-#=> true
-
-"1_000".numeric?
-#=> true
-
-"".numeric?
-#=> false
-
-" ".numeric?
-#=> false
-
-"a".numeric?
-#=> false
-
-"-".numeric?
-#=> false
-
-".".numeric?
-#=> false
-
-"_".numeric?
-#=> false
-
-"1.2.3".numeric?
-#=> false
-```
-
-All credit to [Jakob Skjerning](http://mentalized.net/journal/2011/04/14/ruby-how-to-check-if-a-string-is-numeric/).
-
-
 ### `String#remove_whitespace`
 
 Removes all the whitespace from a string. No muss, no fuss.

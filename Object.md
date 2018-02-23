@@ -95,6 +95,24 @@ a.is_not_a? Hash
 # => true
 ```
 
+### `Object#is_one_of?`
+
+Perform the [`is_a?` method](http://ruby-doc.org/core-2.2.0/Object.html#method-i-is_a-3F) check against an array of classes simultaneously.
+
+Returns `true` when it finds a match, and `false` if all comparisons ultimately fail.
+
+```ruby
+a = 'a string'
+a.is_one_of? String, Symbol, OpenSSL, PrettyPrint
+# => true
+b = :a_symbol
+b.is_one_of? String, Symbol, OpenSSL, PrettyPrint
+# => true
+c = ['an array']
+c.is_one_of? String, Symbol, OpenSSL, PrettyPrint
+# => false
+```
+
 In keeping with our proper grammar kick, an alias `is_not_an?` is provided.
 
 ### `Object#[true|false|bool]?`
@@ -156,4 +174,48 @@ nil.false_?
 
 'true'.true_?
 # => RuntimeError: value is not a boolean class (String)
+```
+### `Object#numeric?`
+###### `foo.numeric?`
+
+Simple, efficient way to check if an object (usually a string) is actually a number.
+
+Great when pulling data from files and other sources that default to string values, but works on all objects.
+
+```
+"42".numeric?
+#=> true
+
+"-42".numeric?
+#=> true
+
+"1.2".numeric?
+#=> true
+
+"0".numeric?
+#=> true
+
+"1.2e34".numeric?
+#=> true
+
+"1_000".numeric?
+#=> true
+
+"a 42".numeric?
+#=> false
+
+"1.2.3".numeric?
+#=> false
+
+" ".numeric?
+#=> false
+
+"some words".numeric?
+#=> false
+
+:symbols.numeric?
+#=> false
+
+ArgumentError.new.numeric?
+#=> false
 ```
