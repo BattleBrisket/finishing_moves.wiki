@@ -139,5 +139,5 @@ ignoring anything that lacks a `#to_sym_strict` call.
 ###### _Why didn't you just call it `Array#to_sym`?_
 
 Many programs rely on method reflection to make processing determinations.
-efining a `#to_sym` method on arrays could break anything with a
-call like `if var.respond_to?(:to_sym)`.
+Defining a global `Array#to_sym` method would break anything that does stuff like
+`if var.respond_to?(:to_sym)`.
