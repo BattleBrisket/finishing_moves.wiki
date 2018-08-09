@@ -87,3 +87,63 @@ sages_hash = sages.to_hash_keys
 Note that the default `starting_value` is a numerical zero rather than `nil` deliberately. Ruby reports an undefined key as `nil`, so a non-nil value ensures each hash pair is fully "existent" in Ruby terms.
 
 The block syntax allows for complex definitions of the value. This logic works precisely the same as `to_hash_values`, so see above for details.
+
+### `Array#to_sym`
+###### `['foo', 'bar'].to_sym`
+
+Take an array of string values and convert them to symbols, no block necessary!
+
+```ruby
+test = ['FOO', 'bar', :baz]
+
+test.to_sym
+# => [:FOO, :bar, :baz]
+test
+# => ['FOO', 'bar', :baz]
+```
+
+Note the `:baz` in there. `Array#to_sym` utilizes `String#to_sym` under the
+hood, and so behaves exactly as you would suspect.
+
+There's a `Array#to_sym!` bang variant that replaces each element.
+
+```ruby
+test = ['FOO', 'bar', :baz]
+
+test.to_sym!
+# => [:FOO, :bar, :baz]
+test
+# => [:FOO, :bar, :baz]
+```
+
+### `Array#to_sym_soft`
+###### `['foo', 'bar', 1, {a: :hash} ].to_sym_soft`
+
+Same behavior as `Array#to_sym`, however we only perform the conversion on elements that
+have a `#to_sym` method defined. This allows us to perform string-to-symbol conversions
+on a hash of mixed types without fuss.
+
+```ruby
+test = ['String1', 'string2', :baz, 1, {bat: 'bat'}, /hay/]
+test.to_sym
+# => NoMethodError: undefined method `to_sym' for 1:Fixnum
+test.to_sym_soft
+# => [:String1, :string2, :baz, 1, {bat: 'bat'}, /hay/]
+test
+# => ['String1', 'string2', :baz, 1, {bat: 'bat'}, /hay/]
+```
+
+Bang variant `Array#to_sym_soft!` will perform replacements on the original array,
+ignoring anything that lacks a `#to_sym` call.
+
+We alias the `to_sym` and `to_sym!` methods to `to_sym_hard` and `to_sym_hard!`, in order
+to maintain grammatical equilibrium with the `to_sym_soft`.
+
+```ruby
+if (array_should_only_have_strings?)
+  arr.to_sym_hard
+  # arr.to_sym would do the same thing
+else
+  arr.to_sym_soft
+end
+```
