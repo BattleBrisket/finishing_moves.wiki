@@ -190,6 +190,53 @@ bool_chain{ a.b.c.hello }
 # => false
 ```
 
+### `Kernel#silently`
+###### `silently(ret_val = nil, &block)`
+
+Same input/output as `nil_chain`, however it casts a wider exception net.
+`silently` utilizes a bare `rescue` statement, so that it catches `StandardError`
+plus all its subclasses.
+
+It is generally recommended that you expressly define which types of exceptions
+you want to catch. `nil_chain` follows this guidance (`NoMethodError` and `NameError`),
+and you should default to that in most instances. However sometimes you have
+a block of code that you don't want to hear any errors from, active development
+and testing scenarios being the best and most common examples.
+
+Since we catch everything from `StandardError` on down, there's a lot of
+exception behavior that *won't* trigger:
+
+```ruby
+silently{raise}
+# => nil
+silently{raise "oops"}
+# => nil
+silently{raise StandardError}
+# => nil
+silently{raise ArgumentError}
+# => nil
+silently{raise RuntimeError}
+# => nil
+silently{raise NoMethodError}
+# => nil
+silently{raise NameError}
+# => nil
+```
+
+This does not affect `Exception`, the parent to `StandardError`. If it did, you
+could easily wind up in an infinite loop, requiring you to force-close the Ruby
+executable.
+
+```ruby
+silently{raise Exception} }.to raise_error(Exception)
+silently{raise SystemExit} }.to raise_error(SystemExit)
+silently{raise NoMemoryError} }.to raise_error(NoMemoryError)
+silently{raise SignalException.new(0)} }.to raise_error(SignalException)
+```
+
+If `nil_chain` is a sharp knife, `silently` is a sharp sword.
+Careful you don't hack your leg off...
+
 ### `Kernel#class_exists?`
 
 Sure, Ruby has the `defined?` method, but the output is less than helpful when you're doing conditional flows.
