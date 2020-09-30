@@ -4,6 +4,8 @@
   - [`Array#to_hash_values`](Array#arrayto_hash_values)
   - [`Array#to_indexed_hash`](Array#arrayto_indexed_hash)
   - [`Array#to_hash_keys`](Array#arrayto_hash_keys)
+  - [`Array#to_sym_strict`](Array#arrayto_sym_strict)
+  - [`Array#to_sym_loose`](Array#arrayto_sym_loose)
 
 #### [Enumerable](Enumerable)
   - [`Enumerable#key_map`](Enumerable#enumerablekey_map)
@@ -16,6 +18,8 @@
 
 #### [Kernel](Kernel)
   - [`Kernel#nil_chain`](Kernel#kernelnil_chain)
+  - [`Kernel#bool_chain`](Kernel#kernelbool_chain)
+  - [`Kernel#silently`](Kernel#kernelsilently)
   - [`Kernel#cascade`](Kernel#kernelcascade)
   - [`Kernel#class_exists?`](Kernel#kernelclass_exists)
 

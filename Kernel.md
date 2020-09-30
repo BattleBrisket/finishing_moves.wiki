@@ -155,7 +155,8 @@ CSV.generate do |csv|
 end
 ```
 
-We also find this handy when doing conditional stuff based on presence/absence of a key in a hash.
+We also find this handy when doing conditional stuff based on presence/absence
+of a key in a hash.
 
 ```ruby
 # without nil_chain
