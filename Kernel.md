@@ -229,10 +229,14 @@ could easily wind up in an infinite loop, requiring you to force-close the Ruby
 executable.
 
 ```ruby
-silently{raise Exception} }.to raise_error(Exception)
-silently{raise SystemExit} }.to raise_error(SystemExit)
-silently{raise NoMemoryError} }.to raise_error(NoMemoryError)
-silently{raise SignalException.new(0)} }.to raise_error(SignalException)
+silently{raise Exception}
+# => Exception: Exception
+silently{raise NoMemoryError}
+# => NoMemoryError: NoMemoryError
+silently{raise SignalException.new(0)}
+# (Closes Ruby)
+silently{raise SystemExit}
+# (Closes Ruby)
 ```
 
 If `nil_chain` is a sharp knife, `silently` is a sharp sword.
