@@ -389,6 +389,8 @@ We provide the same set of associated methods as `strip`.
 Format a string containing a UUID with dashes following standard UUID display format.
 
 ```ruby
+require 'securerandom'
+
 str = SecureRandom.uuid
 # => "cab93178-ba44-438c-85b1-49fed89e8a6f"
 unformatted = str.delete('-')
@@ -414,6 +416,8 @@ If the UUID is already properly formatted, it will just return the same value
 
 ```ruby
 "5a658838-7aa4-488c-98f1-21805a5d2021".to_uuid
+# => "5a658838-7aa4-488c-98f1-21805a5d2021"
+
 # Only dashes are accepted as separators
 "5a658838 7aa4 488c 98f1 21805a5d2021".to_uuid
 # => ArgumentError: "5a658838 7aa4 488c 98f1 21805a5d2021" is not a valid UUID
