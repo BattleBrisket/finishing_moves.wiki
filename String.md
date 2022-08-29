@@ -410,9 +410,16 @@ Everything else will throw an `ArgumentError`
 # yolo is not found in hexadecimal
 "c6cabb4a709a4a448114d2b02132yolo".to_uuid
 # => ArgumentError: "c6cabb4a709a4a448114d2b02132yolo" is not a valid UUID
+
+# too long, 33 characters
+"a99fee17da4f45128f1dd482c686f1a49".to_uuid
+# => ArgumentError: "a99fee17da4f45128f1dd482c686f1a49" is not a valid UUID
+
+"some random string".to_uuid
+# => ArgumentError: "some random string" is not a valid UUID
 ```
 
-If the UUID is already properly formatted, it will just return the same value
+If the UUID is already properly formatted, it will return the unmodified value
 
 ```ruby
 "5a658838-7aa4-488c-98f1-21805a5d2021".to_uuid
