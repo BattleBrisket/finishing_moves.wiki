@@ -382,3 +382,39 @@ We provide the same set of associated methods as `strip`.
 - **`lstrip_all`** removes only leading characters
 - **`rstrip_all`** removes only trailing characters
 - All three have bang variants -- **`strip_all!`**, **`lstrip_all!`**, and **`rstrip_all!`** -- that perform the replacement in place, rather than returning a copy.
+
+
+### `String#to_uuid`
+
+Format a string containing a UUID with dashes following standard UUID display format.
+
+```ruby
+str = SecureRandom.uuid
+# => "cab93178-ba44-438c-85b1-49fed89e8a6f"
+unformatted = str.delete('-')
+# => "cab93178ba44438c85b149fed89e8a6f"
+unformatted.to_uuid
+# => "cab93178-ba44-438c-85b1-49fed89e8a6f"
+```
+
+The method expects a string with...
+
+1. Only hexadecimal characters: `0-9, A-F`
+2. Exact length of 32 characters, which is a UUID without dashes
+
+Everything else will throw an `ArgumentError`
+
+```ruby
+# yolo is not found in hexadecimal
+"c6cabb4a709a4a448114d2b02132yolo".to_uuid
+# => ArgumentError: "c6cabb4a709a4a448114d2b02132yolo" is not a valid UUID
+```
+
+If the UUID is already properly formatted, it will just return the same value
+
+```ruby
+"5a658838-7aa4-488c-98f1-21805a5d2021".to_uuid
+# Only dashes are accepted as separators
+"5a658838 7aa4 488c 98f1 21805a5d2021".to_uuid
+# => ArgumentError: "5a658838 7aa4 488c 98f1 21805a5d2021" is not a valid UUID
+```
