@@ -157,32 +157,6 @@ Math::DomainError.slugify
 
 There is also a matching `String#slugify!` bang variant that follows the same rules as its `keyify!` counterpart.
 
-### `String#match?`
-
-Ruby's [`match` method](http://ruby-doc.org/core-2.2.0/String.html#method-i-match) is often used in boolean operations to determine the presence or absence of a given pattern within a string. That's why we found it odd that Ruby doesn't include a shortcut method to return a boolean result.
-
-`match?` operates exactly like `match`, and simply returns `true` or `false` based on the results of the lookup.
-
-```ruby
-'hello'.match?('he')
-# => true
-
-'hello'.match?('o')
-# => true
-
-'hello'.match?('(.)')
-# => true
-
-'hello'.match?(/(.)/)
-# => true
-
-'hello'.match?('xx')
-# => false
-
-'hello'.match?('he', 1)
-# => false
-```
-
 ### `String#nl2br`
 
 Converts newlines in a string into break tags. Will recognize Unix line feed (`\n`), standalone carriage returns (`\r`), and Windows formats (both `\r\n` and the improperly formatted `\n\r`).

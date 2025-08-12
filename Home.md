@@ -45,7 +45,6 @@
   - [`String#dedupe`](String#stringdedupe)
   - [`String#keyify`](String#stringkeyify)
   - [`String#slugify`](String#stringslugify)
-  - [`String#match?`](String#stringmatch)
   - [`String#nl2br`](String#stringnl2br)
   - [`String#newline_to`](String#stringnewline_to)
   - [`String#remove_whitespace`](String#stringremove_whitespace)

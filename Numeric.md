@@ -1,7 +1,6 @@
 # Extensions to Numerical classes
 
 ### `Integer#length`
-###### Alias: `digits`
 
 Ruby doesn't provide a native way to see how many digits are in an integer, but that's exactly what we worry about anytime database `INT` lengths collide with Ruby `Fixnum` or `Bignum` values.
 
